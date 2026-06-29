@@ -1,6 +1,8 @@
 import express from "express";
 import cors from "cors";
 
+import healthCheckRouter from "./routes/healthcheck.routes.js";
+
 const app = express();
 
 // basic configurations
@@ -17,6 +19,8 @@ app.use(
     allowedHeaders: ["Authorization", "Content-Type"],
   }),
 );
+
+app.use("/api/v1/healthcheck", healthCheckRouter);
 
 app.get("/", (req, res) => {
   res.json({ message: "hai" });
